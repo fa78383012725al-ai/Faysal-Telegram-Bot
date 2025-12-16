@@ -5,7 +5,8 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
 import aiohttp
 import io
-from typing import List, Dict, Tuple\n\n# رمز التوكن الخاص بالبوت\nTOKEN = "YOUR_BOT_TOKEN_HERE"
+import os
+from typing import List, Dict, Tuple\n\n# رمز التوكن الخاص بالبوت (يتم جلبه من متغيرات البيئة)\nTOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
 
 # تمكين التسجيل
 logging.basicConfig(
@@ -375,11 +376,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """أمر المساعدة"""
     await show_help(update.message)
 
-# ========== الدالة الرئيسية ==========
-def main():
-    """تشغيل البوت"""
-    TOKEN = "YOUR_BOT_TOKEN_HERE"
-    
+# ========== الدالة الرئيسية ==========def main():\n    """تشغيل البوت"""\n    TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")    
     try:
         # إنشاء التطبيق
         application = Application.builder().token(TOKEN).build()
